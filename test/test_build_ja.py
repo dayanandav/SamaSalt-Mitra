@@ -1,14 +1,15 @@
 """Parser tests for PMBJP generic names (name FORMATS as used in the PMBJP product list).
 Run: python -m pytest test/test_build_ja.py  (or: python test/test_build_ja.py)
-Uses ../samesalt/assets/samesalt.db for the salt vocabulary when present."""
+Uses the brand database (data/raw/samesalt.db.gz, via data/brand_db.py) for the salt vocabulary."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "data"))
+from brand_db import BRAND_DB_GZ, brand_db  # noqa: E402
 from build_ja import Vocab, parse_generic, units_in  # noqa: E402
 
-DB = Path(__file__).parent.parent.parent / "samesalt" / "assets" / "samesalt.db"
-V = Vocab(str(DB) if DB.exists() else None)
+DB = BRAND_DB_GZ
+V = Vocab(brand_db() if DB.exists() else None)
 
 CASES = [
     ("Paracetamol Tablets IP 650 mg", "paracetamol:650mg|tablet"),
@@ -27,8 +28,7 @@ CASES = [
 ]
 
 # Salt names that only map with the brand vocabulary (samesalt.db: "metformin hydrochloride" →
-# "metformin"). Run where the database is present (developer machine); skipped on GitHub, where
-# test/medstore.test.mjs and test/pmbi.test.mjs cover the same keys.
+# "metformin"). The database is in the repository, so these run everywhere, GitHub too.
 VOCAB_CASES = [
     ("Metformin Hydrochloride Sustained Release Tablets IP 500 mg", "metformin:500mg|tablet|SR"),
     ("Metformin Hydrochloride Tablets IP 500 mg", "metformin:500mg|tablet"),

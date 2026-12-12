@@ -1,6 +1,6 @@
 {
   "note": "Fingerprints of the owner-approved tests. Written only by `node tools/test-lock.mjs approve --yes`, run by the owner.",
-  "approved_at": "2026-12-12T17:02:37.880Z",
+  "approved_at": "2026-12-12T19:13:48.061Z",
   "files": {
     "test/admin.test.mjs": "e05dd44ef3382da2c7d122e94aea823f3930b03b6297a4ce424db789f271a8d3",
     "test/answercache.test.mjs": "0249023b52ac6c617b00c51b91ea036dfadf68bfe7a357f3a8f730cc9246570e",
@@ -50,7 +50,7 @@
     "test/site.test.mjs": "b99fef1841b6f7325db3702ec823e85267025d1fc275126e5c5ad2b936b11e38",
     "test/strengthform.test.mjs": "6fd5365c920ce711091105da851b9208bb65110465f7c409c3b9153ae0931e60",
     "test/suggest.test.mjs": "eb570b05ab888ec4202f54b3d243875620f058a1936eeca8c90a9a0fac176eab",
-    "test/test_build_ja.py": "d60d906266ba51aac3a525b847ec2e5a2e4691716c5ea6e36560c2e54772d692",
+    "test/test_build_ja.py": "b1f701a1743095cfa7b0fb29da387e1a1b281f3df9bd1911dbfd9862ddac5425",
     "test/tools.test.mjs": "1aa12498c65b8342715c83ded1ce78fe9dcbfa8511aef3da450f812d834c6eb9",
     "test/twosalts.test.mjs": "8ec3cbf519c369300d070d46bb3414d6ae8f28f6bc2c55156f8368cdfd8254ec",
     "test/twosaltsno.test.mjs": "e74ebcaabaa82159b9784c6d9fc41ff33843fc88a607e72056e6642932464332",
