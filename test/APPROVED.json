@@ -1,6 +1,6 @@
 {
   "note": "Fingerprints of the owner-approved tests. Written only by `node tools/test-lock.mjs approve --yes`, run by the owner.",
-  "approved_at": "2026-11-28T11:28:28.110Z",
+  "approved_at": "2026-12-12T17:02:37.880Z",
   "files": {
     "test/admin.test.mjs": "e05dd44ef3382da2c7d122e94aea823f3930b03b6297a4ce424db789f271a8d3",
     "test/answercache.test.mjs": "0249023b52ac6c617b00c51b91ea036dfadf68bfe7a357f3a8f730cc9246570e",
@@ -10,6 +10,7 @@
     "test/clearcomposition.test.mjs": "8ba9f7b3b347267d94978d92b685a3e1ad611acfbd8b0456fbd1c66201476a15",
     "test/core.contract.test.mjs": "6ab541c9c73403259eda76de0453761dbef0fc53318cc7e85f66215a56d39667",
     "test/d1shim.mjs": "11aa574b27d68f0a9858b9ad5c3c206f698b6b3778c1c9da98f3a7e87fc88531",
+    "test/datasources.test.mjs": "2be0e3b7d37c183daab5e8ae15e7b879ba23b9c53720407335d750df96e02521",
     "test/dbreads.test.mjs": "4481f790d2de9ae1b7be03356b12e1b45b64a78c280a44a9730f529a9e2c4c7a",
     "test/doctor-demand.test.mjs": "572d379faa3cf14bc33590cf74959c5ba19aa77431d7afc29a8d824433618cc7",
     "test/features.test.mjs": "908220ff968c1b9d722c13fa08ef3119ba29090be66ad38603140d70ecdfa1b2",

@@ -38,6 +38,7 @@ Full design: *SamaSalt-Mitra Design Document* (`docs/SamaSalt-Mitra Design Docum
 | 2.0.19 | 27 Nov 2026 | Phone caching (C6 done): the same medicine or photo checked again in a visit is answered on the phone, with nothing sent (no database row, no AI); another language or PIN is asked again, and so is the two-salt question |
 | 2.0.20 | 28 Nov 2026 | Typing first (C2, owner 28 Nov 2026): the name box is the first thing on the home screen; photos come after "or use a photo"; the intro and the keyboard tip say so |
 | 2.0.21 | 28 Nov 2026 | Phones: the home screen fits about one screen (the intro and the keyboard and PIN tips are left out on phones; the photo buttons are a 2x2 grid); typing stays first |
+| 2.0.22 | 12 Dec 2026 | Data sources credited on the privacy page in three languages (the 2022 brand list is CC BY-SA 4.0 and requires credit; PMBI, NPPA and India Post too) |
 
 ## Overview
 
