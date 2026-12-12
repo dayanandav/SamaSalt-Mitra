@@ -10,7 +10,7 @@ Unmodified downloads from the Pharmaceuticals & Medical Devices Bureau of India 
 Rebuild the seed SQL with:
 
 ```bash
-python data/build_ja.py --products data/raw/ja_products_2026-10-11.csv --list-date 2026-10-11 --medicines-db ../samesalt/assets/samesalt.db
+python data/build_ja.py --products data/raw/ja_products_2026-10-11.csv --list-date 2026-10-11
 python data/build_ja.py --kendras data/raw/kendras_2026-10-12 --list-date 2026-10-12
 ```
 

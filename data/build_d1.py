@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build D1 seed SQL for the medicines table from SameSalt's SQLite database.
 
-Source: SameSalt's assets/samesalt.db (github.com/darshanrajagoli/samesalt), itself built
+Source: data/raw/samesalt.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), itself built
 from the Kaggle "A-Z Medicine Dataset of India" (Shudhanshu Singh, CC BY-SA 4.0, Nov 2022).
 
 Usage:
-    python data/build_d1.py --db ../samesalt/assets/samesalt.db --out data/build
+    python data/build_d1.py --out data/build      (--db <file> to use another copy)
     cd worker && npx wrangler d1 execute samasalt-mitra --remote --file ../data/build/medicines-000.sql  (etc.)
 
 The only transformation is cleaning float noise in canonical keys
@@ -16,6 +16,8 @@ import argparse
 import re
 import sqlite3
 from pathlib import Path
+
+from brand_db import brand_db
 
 ROWS_PER_INSERT = 150
 ROWS_PER_FILE = 30000
@@ -42,7 +44,7 @@ def q(v) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", required=True)
+    ap.add_argument("--db", help="brand database (default: data/raw/samesalt.db.gz, unpacked)")
     ap.add_argument("--out", default="data/build")
     args = ap.parse_args()
     out = Path(args.out)
@@ -50,7 +52,7 @@ def main() -> None:
     for f in out.glob("medicines-*.sql"):
         f.unlink()
 
-    con = sqlite3.connect(args.db)
+    con = sqlite3.connect(args.db or brand_db())
     rows = con.execute(
         "SELECT id, name, manufacturer, salt_composition, canonical_key, price, pack_size,"
         " per_unit_price, dosage_form, release_type, is_nti, composition_incomplete"

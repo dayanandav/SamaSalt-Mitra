@@ -11,7 +11,7 @@ Sources (official, Pharmaceuticals & Medical Devices Bureau of India, Dept. of P
 Download either export by hand into data/raw/ and run:
     python data/build_ja.py --products data/raw/<products.json|csv|xlsx|pdf> \
                             --kendras  data/raw/<kendras.json|csv|xlsx|pdf> \
-                            --list-date 2026-10-11 --medicines-db ../samesalt/assets/samesalt.db
+                            --list-date 2026-10-11
     cd worker && npx wrangler d1 execute samasalt-mitra --remote --file ../data/build/ja.sql
                  npx wrangler d1 execute samasalt-mitra --remote --file ../data/build/kendras.sql
 
@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from brand_db import brand_db  # noqa: E402
 from build_d1 import clean_key, q  # noqa: E402
 
 FORM_WORDS = [
@@ -338,14 +339,14 @@ def main() -> None:
     ap.add_argument("--products")
     ap.add_argument("--kendras")
     ap.add_argument("--list-date", required=True, help="date the official lists were downloaded (YYYY-MM-DD)")
-    ap.add_argument("--medicines-db", help="SameSalt samesalt.db, to map salt names onto its vocabulary")
+    ap.add_argument("--medicines-db", help="brand database, to map salt names onto its vocabulary (default: data/raw/samesalt.db.gz)")
     ap.add_argument("--out", default="data/build")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     meta = []
     if args.products:
-        stats = build_products(Path(args.products), Vocab(args.medicines_db), out)
+        stats = build_products(Path(args.products), Vocab(args.medicines_db or brand_db()), out)
         print("products:", stats)
         meta += [("ja_loaded_at", args.list_date), ("ja_list_date", args.list_date), ("ja_stats", json.dumps(stats))]
     if args.kendras:

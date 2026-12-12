@@ -7,23 +7,20 @@
 // one small file per lookup (worker/src/medstore.js), with the same results as the D1 queries
 // (test/medstore.test.mjs).
 //
-// Source: SameSalt's assets/samesalt.db (github.com/darshanrajagoli/samesalt, Git LFS), built
+// Source: data/raw/samesalt.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), built
 // from the Kaggle "A-Z Medicine Dataset of India" (Shudhanshu Singh, CC BY-SA 4.0, Nov 2022).
 //
 // Usage (Node 22+, no Python needed):
-//   node data/build_meds.mjs --db ../samesalt/assets/samesalt.db
+//   node data/build_meds.mjs                 (--db <file> to use another copy)
 //   cd worker && npx wrangler deploy        # uploads public/ including public/meds/
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildMedFiles } from '../worker/src/medstore.js';
+import { brandDb } from './brand_db.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith('--') ? [...a, [v.slice(2), all[i + 1]]] : a), []));
-if (!args.db) {
-  console.error('usage: node data/build_meds.mjs --db ../samesalt/assets/samesalt.db [--out public]');
-  process.exit(1);
-}
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = args.out || join(root, 'public');
 
@@ -31,7 +28,7 @@ const out = args.out || join(root, 'public');
 // so keys are byte-identical to what worker/src/normalize.js produces at runtime.
 const cleanKey = (k) => k && k.replace(/(\d+\.\d{7,})mg/g, (_, n) => `${Math.round(parseFloat(n) * 1e6) / 1e6}mg`);
 
-const db = new DatabaseSync(args.db, { readOnly: true });
+const db = new DatabaseSync(args.db || brandDb(), { readOnly: true });
 const rows = db
   .prepare('SELECT id, name, manufacturer, canonical_key, price, pack_size, per_unit_price, dosage_form, release_type, is_nti, composition_incomplete FROM medicines ORDER BY id')
   .all()

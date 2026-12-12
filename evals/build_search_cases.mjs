@@ -3,17 +3,17 @@
 // key comes from the data, never written by hand: `brand` = exact brand name in the brand database,
 // `ja` = Jan Aushadhi drug code in data/raw (parsed with data/build_ja.py, the importer's own parser).
 //
-//   node evals/build_search_cases.mjs --db ../samesalt/assets/samesalt.db
+//   node evals/build_search_cases.mjs        (--db <file> to use another copy)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brandDb } from '../data/brand_db.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
-const dbPath = process.argv[process.argv.indexOf('--db') + 1];
-if (!process.argv.includes('--db') || !dbPath) { console.error('usage: node evals/build_search_cases.mjs --db ../samesalt/assets/samesalt.db'); process.exit(1); }
+const dbPath = process.argv.includes('--db') ? process.argv[process.argv.indexOf('--db') + 1] : brandDb();
 
 const src = JSON.parse(readFileSync(join(HERE, 'search_cases.src.json'), 'utf8'));
 const db = new DatabaseSync(dbPath, { readOnly: true });

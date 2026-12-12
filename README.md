@@ -112,7 +112,7 @@ The agent is a **fixed, auditable tool plan** — `read_strip → identify_medic
 | `worker/src/whatsapp.js`, `watext.js` | WhatsApp bot (test site) |
 | `public/` | the web app: `index.html`/`app.js`, `rules.js` (what the page may show), `strings.js` (all text), `/impact`, `/kendra`, `/poster`, `/volunteer`, `/privacy`, `/dev` |
 | `worker/migrations/` | D1 schema (0001–0017) |
-| `data/` | builds the brand files and D1 seed SQL from SameSalt's database and the official PMBJP, NPPA and India Post lists |
+| `data/` | the brand database (`raw/samesalt.db.gz`) and the official lists; builds the brand files and D1 seed SQL from SameSalt's database and the official PMBJP, NPPA and India Post lists |
 | `tools/` | `backup.mjs` (D1 export + the deployed copies), `test-lock.mjs`, demo-video recorder |
 | `.github/workflows/` | all tests on every push; a live-site check every few hours |
 
@@ -131,7 +131,7 @@ The agent is a **fixed, auditable tool plan** — `read_strip → identify_medic
 
 | Data | Source | Date |
 |---|---|---|
-| 246,068 brands: name, manufacturer, composition, printed MRP, pack | [A-Z Medicine Dataset of India](https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india) (Shudhanshu Singh, CC BY-SA 4.0), normalised by [SameSalt's pipeline](https://github.com/darshanrajagoli/samesalt/tree/main/pipeline) | Nov 2022 |
+| 246,068 brands: name, manufacturer, composition, printed MRP, pack | [A-Z Medicine Dataset of India](https://www.kaggle.com/datasets/shudhanshusingh/az-medicine-dataset-of-india) (Shudhanshu Singh, CC BY-SA 4.0), normalised by [SameSalt's pipeline](https://github.com/darshanrajagoli/samesalt/tree/main/pipeline); copy in `data/raw/samesalt.db.gz` | Nov 2022 |
 | Jan Aushadhi products + MRPs: 2,439 listed, **1,914 loaded** | PMBI: [janaushadhi.gov.in — product MRP list](https://janaushadhi.gov.in/product-portfolio/product-mrp-list) | 11 Oct 2026 |
 | Jan Aushadhi Kendras: **19,986** | PMBI: [janaushadhi.gov.in — locate Kendra](https://janaushadhi.gov.in/locate-kendra) | 12 Oct 2026 |
 | Government ceiling prices | NPPA: [nppa.gov.in](https://nppa.gov.in) | when loaded |
@@ -160,15 +160,14 @@ The project was developed in the **AgentFoundry desktop IDE** (details: [`docs/A
 
 ## Run it yourself
 
-Prerequisites: Node 20+, Python 3.11+, a free Cloudflare account, and SameSalt's database (`assets/samesalt.db` in [darshanrajagoli/samesalt](https://github.com/darshanrajagoli/samesalt), Git LFS).
+Prerequisites: Node 22+, Python 3.11+ and a free Cloudflare account. The brand database is included as `data/raw/samesalt.db.gz` (from [SameSalt](https://github.com/darshanrajagoli/samesalt), MIT; data CC BY-SA 4.0); the build scripts unpack it to `data/build/` by themselves.
 
 ```bash
 git clone https://github.com/dayanandav/SamaSalt-Mitra && cd SamaSalt-Mitra
-git clone https://github.com/darshanrajagoli/samesalt ../samesalt          # brand database (Git LFS)
 git config core.hooksPath .githooks                                        # test lock
 
 # brand files (public/meds/, ~10.5k files, uploaded by wrangler deploy)
-node data/build_meds.mjs --db ../samesalt/assets/samesalt.db
+node data/build_meds.mjs
 
 # tests
 node tools/test-lock.mjs run
@@ -180,8 +179,7 @@ npx wrangler d1 create samasalt-mitra            # put the id in wrangler.toml
 npx wrangler d1 migrations apply samasalt-mitra --remote
 
 # Jan Aushadhi data: the official files are in data/raw/ (see data/raw/README.md)
-cd .. && python data/build_ja.py --products data/raw/ja_products_2026-10-11.csv --list-date 2026-10-11 \
-  --medicines-db ../samesalt/assets/samesalt.db
+cd .. && python data/build_ja.py --products data/raw/ja_products_2026-10-11.csv --list-date 2026-10-11
 cd worker && npx wrangler d1 execute samasalt-mitra --remote --file ../data/build/ja.sql -y
 cd .. && python data/build_ja.py --kendras data/raw/kendras_2026-10-12 --list-date 2026-10-12
 cd worker && for f in kendras meta-ja; do npx wrangler d1 execute samasalt-mitra --remote --file ../data/build/$f.sql -y; done
