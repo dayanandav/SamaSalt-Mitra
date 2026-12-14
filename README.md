@@ -197,6 +197,11 @@ Test site: `npx wrangler deploy --env staging` ([`docs/TESTING.md`](docs/TESTING
 
 A field pilot with **Uttara Karnataka Sneha Loka (UKSL)**, an NGO in North Karnataka, with volunteers using volunteer mode with patients. Disclosure: the builder's father is a trustee of UKSL. The volunteer guide in English and Kannada is in [`docs/PILOT.md`](docs/PILOT.md). Usage numbers are on the [impact page](https://samasalt-mitra.samasalt-mitra-worker.workers.dev/impact) only.
 
+## Contact and authors
+
+- **Primary contact and maintainer:** Dayananda V — GitHub [@dayanandav](https://github.com/dayanandav). Contact through GitHub for questions, data corrections or partnership requests.
+- **Original author:** Darshan Prakash Rajagoli — GitHub [@darshanrajagoli](https://github.com/darshanrajagoli). He started this project (first version, Oct 2026) and wrote [SameSalt](https://github.com/darshanrajagoli/samesalt), whose matching pipeline and brand database it uses.
+
 ## License
 
-Code: [MIT](LICENSE). Data: see [DATA_LICENSE.md](DATA_LICENSE.md) (the brand dataset is CC BY-SA 4.0). SamaSalt-Mitra is an information tool, not medical advice.
+Code: [MIT](LICENSE). Includes code and data from [SameSalt](https://github.com/darshanrajagoli/samesalt) (MIT, Copyright (c) 2026 Darshan Rajagoli): see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Data: see [DATA_LICENSE.md](DATA_LICENSE.md) (the brand dataset is CC BY-SA 4.0). SamaSalt-Mitra is an information tool, not medical advice.

@@ -1,6 +1,7 @@
 // Salt-composition normalisation, ported 1:1 from SameSalt's pipeline/normalize.py
 // (the code that built the 246,068-row medicine database), so a composition read
 // off a strip at runtime produces the same canonical key as the database rows.
+// SameSalt: Copyright (c) 2026 Darshan Rajagoli, MIT License (full notice: THIRD_PARTY_NOTICES.md).
 //
 // Canonical key = sorted salts with standardised strengths, then dosage form,
 // then release type:  "amoxicillin:500mg+clavulanic acid:125mg|tablet"

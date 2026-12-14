@@ -1,5 +1,5 @@
 // The brand database, kept in this repository as data/raw/brands.db.gz (from SameSalt's
-// assets/samesalt.db, github.com/darshanrajagoli/samesalt commit 328b76c, MIT; data from the Kaggle
+// assets/samesalt.db, github.com/darshanrajagoli/samesalt commit 328b76c, MIT, Copyright (c) 2026 Darshan Rajagoli, notice in THIRD_PARTY_NOTICES.md; data from the Kaggle
 // "A-Z Medicine Dataset of India", Shudhanshu Singh, CC BY-SA 4.0, Nov 2022). Unpacked once to
 // data/build/brands.db (gitignored). Python twin: data/brand_db.py.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
