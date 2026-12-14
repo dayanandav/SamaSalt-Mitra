@@ -339,7 +339,7 @@ def main() -> None:
     ap.add_argument("--products")
     ap.add_argument("--kendras")
     ap.add_argument("--list-date", required=True, help="date the official lists were downloaded (YYYY-MM-DD)")
-    ap.add_argument("--medicines-db", help="brand database, to map salt names onto its vocabulary (default: data/raw/samesalt.db.gz)")
+    ap.add_argument("--medicines-db", help="brand database, to map salt names onto its vocabulary (default: data/raw/brands.db.gz)")
     ap.add_argument("--out", default="data/build")
     args = ap.parse_args()
     out = Path(args.out)

@@ -25,7 +25,7 @@ Of 17 distinct suggestions, **12 were applied** (3 reworded) and **5 rejected**:
 
 `Agents → Build an agent` (*Describe → Build*, AF-served inference, no API key) drafted the **SamaSalt-Mitra** agent from a plain-language goal. AF's first draft planned to scrape 1mg/PharmEasy/CDSCO with a browser tool; that plan was replaced with the production tool plan (`read_strip → understand_text → identify_medicine → find_same_salt → jan_aushadhi_match → nearest_kendra → compose_answer → log_lookup`), the guardrails (same salt+strength+form only, no dosage advice, no switch for NTI drugs, privacy), the models, and `runsAt`. AF's original draft steps are kept in the manifest as `afDraftSteps` for transparency.
 
-- Manifest: [`.codenow/agent-studio/agents/samesalt.json`](../.codenow/agent-studio/agents/samesalt.json)
+- Manifest: [`.codenow/agent-studio/agents/samasalt-mitra.json`](../.codenow/agent-studio/agents/samasalt-mitra.json)
 - Screenshot: [`04-agent-card.png`](agentfoundry/04-agent-card.png)
 - The TypeScript Claude-Agent-SDK kit that *Describe → Build* scaffolds was removed from the repo: it needs a paid Anthropic key, and production runs on Cloudflare (₹0).
 

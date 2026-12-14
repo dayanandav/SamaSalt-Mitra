@@ -114,7 +114,7 @@ CARD_OUTRO = page(f"""
   <div class="mark">{LOGO}<span>SamaSalt-Mitra</span></div>
   <h2>Open source. ₹0 to run.</h2>
   <ul>
-    <li><span class="muted">Try it</span><b>samesalt-agent.samesalt-worker.workers.dev</b></li>
+    <li><span class="muted">Try it</span><b>samasalt-mitra.samasalt-mitra-worker.workers.dev</b></li>
     <li><span class="muted">Code</span><b>github.com/dayanandav/SamaSalt-Mitra</b></li>
     <li><span class="muted">Tested</span><b>29 unit tests · 23 of 23 end-to-end evals</b><i>on synthetic strip photos; real-world accuracy is measured in the pilot</i></li>
     <li><span class="muted">Pilot</span><b>Uttara Karnataka Sneha Loka (UKSL), North Karnataka</b><i>starting late October 2026 · disclosure: the builder's father is a UKSL trustee</i></li>
@@ -134,7 +134,7 @@ p{font-size:22px;margin-top:56px;letter-spacing:0}
 # ── Phone segment layers ───────────────────────────────────────────────────
 PHONE_BG = page(f"""
 <div class="dev"></div>
-<div class="url"><span class="faint">samesalt-agent.samesalt-worker.workers.dev</span></div>""", f"""
+<div class="url"><span class="faint">samasalt-mitra.samasalt-mitra-worker.workers.dev</span></div>""", f"""
 .dev{{position:absolute;left:{SX - BZ}px;top:{SY - BZ}px;width:{SW + 2 * BZ}px;height:{SH + 2 * BZ}px;border-radius:64px;background:#1d1d1f;
   box-shadow:0 2px 6px rgba(0,0,0,.08),0 30px 80px rgba(0,0,0,.18)}}
 .url{{position:absolute;left:880px;bottom:64px;font-size:22px;letter-spacing:0}}

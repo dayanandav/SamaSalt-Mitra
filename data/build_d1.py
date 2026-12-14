@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build D1 seed SQL for the medicines table from SameSalt's SQLite database.
 
-Source: data/raw/samesalt.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), itself built
+Source: data/raw/brands.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), itself built
 from the Kaggle "A-Z Medicine Dataset of India" (Shudhanshu Singh, CC BY-SA 4.0, Nov 2022).
 
 Usage:
@@ -44,7 +44,7 @@ def q(v) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", help="brand database (default: data/raw/samesalt.db.gz, unpacked)")
+    ap.add_argument("--db", help="brand database (default: data/raw/brands.db.gz, unpacked)")
     ap.add_argument("--out", default="data/build")
     args = ap.parse_args()
     out = Path(args.out)

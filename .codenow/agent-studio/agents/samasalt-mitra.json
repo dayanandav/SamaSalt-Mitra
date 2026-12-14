@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "slug": "samesalt",
+  "slug": "samasalt-mitra",
   "createdAt": 1791694507655,
   "updatedAt": 1791694507655,
   "name": "SamaSalt-Mitra",
@@ -242,12 +242,12 @@
   "prompts": [
     "read_strip",
     "understand_text",
-    "samesalt-system"
+    "samasalt-mitra-system"
   ],
   "evals": [
     "understand-text"
   ],
-  "runsAt": "https://samesalt-agent.samesalt-worker.workers.dev",
+  "runsAt": "https://samasalt-mitra.samasalt-mitra-worker.workers.dev",
   "sourceFiles": [
     "worker/src/agent.js",
     "worker/src/tools.js",

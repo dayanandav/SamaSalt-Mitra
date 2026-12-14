@@ -7,7 +7,7 @@
 // one small file per lookup (worker/src/medstore.js), with the same results as the D1 queries
 // (test/medstore.test.mjs).
 //
-// Source: data/raw/samesalt.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), built
+// Source: data/raw/brands.db.gz (SameSalt's assets/samesalt.db, github.com/darshanrajagoli/samesalt), built
 // from the Kaggle "A-Z Medicine Dataset of India" (Shudhanshu Singh, CC BY-SA 4.0, Nov 2022).
 //
 // Usage (Node 22+, no Python needed):

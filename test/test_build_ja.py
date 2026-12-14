@@ -1,6 +1,6 @@
 """Parser tests for PMBJP generic names (name FORMATS as used in the PMBJP product list).
 Run: python -m pytest test/test_build_ja.py  (or: python test/test_build_ja.py)
-Uses the brand database (data/raw/samesalt.db.gz, via data/brand_db.py) for the salt vocabulary."""
+Uses the brand database (data/raw/brands.db.gz, via data/brand_db.py) for the salt vocabulary."""
 import sys
 from pathlib import Path
 
@@ -27,7 +27,7 @@ CASES = [
     ("Clotrimazole 1% w/v and Lignocaine Hydrochloride 2% w/v Ear Drops", "clotrimazole:1% w/v+lidocaine:2% w/v|drops"),
 ]
 
-# Salt names that only map with the brand vocabulary (samesalt.db: "metformin hydrochloride" →
+# Salt names that only map with the brand vocabulary (brands.db: "metformin hydrochloride" →
 # "metformin"). The database is in the repository, so these run everywhere, GitHub too.
 VOCAB_CASES = [
     ("Metformin Hydrochloride Sustained Release Tablets IP 500 mg", "metformin:500mg|tablet|SR"),

@@ -14,7 +14,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = Path(__file__).parent
 OUT = HERE / 'out'
 FR = OUT / 'frames'
-U = 'https://samesalt-agent.samesalt-worker.workers.dev'
+U = 'https://samasalt-mitra.samasalt-mitra-worker.workers.dev'
 STRIP = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parent.parent / 'evals' / 'images' / 'dolo650.jpg')
 PIN = '580020'  # Hubballi, North Karnataka
 
